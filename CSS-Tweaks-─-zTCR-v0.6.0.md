@@ -13,7 +13,8 @@ menupopup:not([id="BMB_bookmarksPopup"]),#BMB_bookmarksPopup menupopup[placespop
 
 
 
-# For Tab Center Redux
+# For Tab Center Redux(Z)
+**Note:** _**Download [Tab Center Redux(Z) 0.6.0](https://addons.mozilla.org/en-US/firefox/addon/tab-center-redux/versions/0.6.0) ─ CSS displays improperly with later versions.**_
 
 To add custom CSS, open the extension's preferences page by either:
 - Clicking on the gear icon in the sidebar.
