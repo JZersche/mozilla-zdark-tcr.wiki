@@ -15,6 +15,7 @@ menupopup:not([id="BMB_bookmarksPopup"]),#BMB_bookmarksPopup menupopup[placespop
 
 # For Tab Center Redux(Z)
 **Note:** _**Download [Tab Center Redux(Z) 0.6.0](https://addons.mozilla.org/en-US/firefox/addon/tab-center-redux/versions/0.6.0) ─ CSS displays improperly with later versions.**_
+# Tab Center Redux tweaks
 
 To add custom CSS, open the extension's preferences page by either:
 - Clicking on the gear icon in the sidebar.
@@ -22,7 +23,34 @@ To add custom CSS, open the extension's preferences page by either:
 
 You will find the Custom CSS at the bottom of that page.
 
-## Use reversed tab order
+## Change styling of unread tabs [#283](https://github.com/eoger/tabcenter-redux/issues/283)
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+.tab[notselectedsinceload="true"] {
+  font-style: italic;
+}
+```
+</details>
+
+## Reduce the dimming of unloaded/discarded tabs
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+.tab.discarded .tab-title {
+    opacity: 0.65; /* default is 0.5 */
+}
+.tab.discarded .tab-meta-image {
+    opacity: 0.6; /* default is 0.45 */
+}
+```
+</details>
+
+## Use reversed tab order [#202](https://github.com/eoger/tabcenter-redux/issues/202)
 
 <details>
 <summary>Show/Hide CSS</summary>
@@ -39,56 +67,7 @@ You will find the Custom CSS at the bottom of that page.
 ```
 </details>
 
-## Disable tab loading burst
-
-<details>
-<summary>Show/Hide CSS</summary>
-
-```css
-.tab-loading-burst {
-  display: none;
-}
-```
-</details>
-
-## Disable attention indicator on pinned tabs
-
-<details>
-<summary>Show/Hide CSS</summary>
-
-```css
-.tab.pinned.wants-attention {
-  background-image: none !important;
-}
-```
-
-</details>
-
-## Hide the top menu (New Tab/Search)
-
-<details>
-<summary>Show/Hide CSS</summary>
-
-```css
-#topmenu {
-  display: none;
-}
-```
-</details>
-
-## Hide the New Tab button
-
-<details>
-<summary>Show/Hide CSS</summary>
-
-```css
-#newtab {
-  display: none;
-}
-```
-</details>
-
-## Reduce height of compact tabs
+## Reduce height of tabs in compact mode
 
 <details>
 <summary>Show/Hide CSS</summary>
@@ -96,6 +75,58 @@ You will find the Custom CSS at the bottom of that page.
 ```css
 #tablist-wrapper.shrinked .tab:not(.pinned) {
   height: 29px !important;
+}
+```
+</details>
+
+## Add white outline around favicons (dark theme)
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+body.dark-theme .tab .tab-icon {
+  filter: url('data:image/svg+xml;,<svg xmlns="http://www.w3.org/2000/svg"><filter id="s"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -0.2125 -0.7154 -0.0721 1 0" /><feMorphology operator="dilate" radius="1"/><feComponentTransfer><feFuncA type="gamma" offset="0" amplitude="1" exponent="2"/></feComponentTransfer><feGaussianBlur stdDeviation="0.5"/><feComposite in="SourceGraphic" operator="over"/></filter></svg>#s');
+}
+```
+</details>
+
+## Change colors of icon border + bg, thumbnail border + bg
+
+![Demonstration of less-bright icon/border colors on a dark theme](https://i.imgur.com/ImHEnq8.png)
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+/* color for icon border + transparent icon bg */
+#tablist-wrapper:not(.shrinked) #tablist .tab-icon-wrapper,
+#tablist-wrapper:not(.shrinked) #pinnedtablist:not(.compact){
+  background-color: silver;
+}
+
+/* color for thumbnail border */
+#tablist-wrapper:not(.shrinked) #tablist .tab-meta-image.has-thumbnail,
+#tablist-wrapper:not(.shrinked) #pinnedtablist:not(.compact) .tab-meta-image.has-thumbnail {
+    border: 2px solid silver;
+}
+
+/* color for thumbnail bg color */
+#tablist-wrapper:not(.shrinked) #tablist .tab-meta-image,
+#tablist-wrapper:not(.shrinked) #pinnedtablist:not(.compact) .tab-meta-image  {
+  background-color: #38383D;
+}
+```
+</details>
+
+## Hide scrollbar
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+#tablist-wrapper {
+  scrollbar-width: none;
 }
 ```
 </details>
@@ -122,48 +153,197 @@ You will find the Custom CSS at the bottom of that page.
 }
 ```
 </details>
+<br/>
 
-## Change styling of unread tabs [#283](https://github.com/eoger/tabcenter-redux/issues/283)
+For Firefox 64 and ulterior, with no animation (hiding of scrollbar can’t be animated with `scrollbar-width`):
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+#tablist {
+  scrollbar-width: none;
+}
+#tablist:hover {
+  scrollbar-width: auto;
+}
+```
+</details>
+
+## Move scrollbar to the left
 
 <details>
 <summary>Show/Hide CSS</summary>
 
 ```css
-.tab[notselectedsinceload="true"] {
-  font-style: italic;
+#tablist {
+  direction: rtl;
+}
+.tab {
+  direction: ltr;
 }
 ```
 </details>
 
-## Add white outline around favicons (dark theme)
+## Make scrollbar thinner
 
 <details>
 <summary>Show/Hide CSS</summary>
 
 ```css
-body.dark-theme .tab .tab-icon {
-  filter: url('data:image/svg+xml;,<svg xmlns="http://www.w3.org/2000/svg"><filter id="s"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -0.2125 -0.7154 -0.0721 1 0" /><feMorphology operator="dilate" radius="1"/><feComponentTransfer><feFuncA type="gamma" offset="0" amplitude="1" exponent="2"/></feComponentTransfer><feGaussianBlur stdDeviation="0.5"/><feComposite in="SourceGraphic" operator="over"/></filter></svg>#s');
+#tablist {
+  scrollbar-width: thin;
 }
 ```
 </details>
 
-# For [userChrome.css](http://kb.mozillazine.org/index.php?title=UserChrome.css)
+## Hide tab close button [#363](https://github.com/eoger/tabcenter-redux/issues/363)
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+/* Hide close button */
+.tab-close {
+  display: none;
+}
+/* Fix title gradient */
+.tab:hover:not(.pinned) > .tab-title-wrapper {
+  mask-image: linear-gradient(to left, transparent 0, black 2em);
+}
+```
+</details>
+
+## Hide tab loading burst
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+.tab-loading-burst {
+  display: none;
+}
+```
+</details>
+
+## Hide tab context menu items ([#93](https://github.com/eoger/tabcenter-redux/issues/93#issuecomment-412805164))
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+.contextmenu li:nth-child(01), /* Reload Tab */
+.contextmenu li:nth-child(02), /* Mute Tab */
+.contextmenu li:nth-child(04), /* Pin Tab */
+.contextmenu li:nth-child(05), /* Duplicate Tab */
+.contextmenu li:nth-child(06), /* Move to New Window */
+.contextmenu li:nth-child(08), /* Reload All Tabs */
+.contextmenu li:nth-child(09), /* Close Tabs Underneath */
+.contextmenu li:nth-child(10), /* Close Other Tabs */
+.contextmenu li:nth-child(12), /* Undo Close Tab */
+.contextmenu li:nth-child(13) /* Close Tab */
+{
+display: none;
+}
+```
+</details>
+
+## Hide attention indicator on pinned tabs
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+.tab.pinned.wants-attention {
+  background-image: none !important;
+}
+```
+
+</details>
+
+## Hide muted audio icon (keeps it clickable, good for [Mute Sites by Default](https://github.com/abba23/mute-sites-by-default/issues/1))
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+/* Hide in fullsize mode */
+#tablist-wrapper .tab-icon-overlay.muted {
+  opacity: .0;
+}
+
+/* Hide in compact mode */
+#tablist-wrapper.shrinked .tab-icon-overlay.muted {
+  opacity: .0;
+}
+```
+</details>
+
+## Hide top menu (New Tab/Search)
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+#topmenu {
+  display: none;
+}
+```
+</details>
+
+## Hide New Tab button
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+#newtab {
+  display: none;
+}
+```
+</details>
+
+## Hide New Tab button label
+
+The button is still present, but is reduced to just the the plus icon.
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+#newtab-label {
+  display: none;
+}
+```
+</details>
+
+# [userChrome.css](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin) tweaks
+
+To use the following tweaks, first:
+1. Navigate to `about:support` and open your profile folder.
+2. Create a file called `userChrome.css` in a directory called `chrome`.
+
+You can then add your desired tweaks to the file.
 
 ## Hide the horizontal tab strip [#15](https://github.com/eoger/tabcenter-redux/issues/15)
 
+### Step 1
+Add the following CSS to your [userChrome.css](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin) file.
 <details>
 <summary>Show/Hide CSS</summary>
 
 ```css
-#tabbrowser-tabs {
+#main-window:not([customizing]):not([tabsintitlebar="true"]) #TabsToolbar {
   visibility: collapse;
 }
+#navigator-toolbox {
+  margin-top: 1px;
+}
 ```
-In [about:config](http://kb.mozillazine.org/About:config), it's recommended to set `browser.tabs.drawInTitlebar` to `false` after applying this tweak.
-
 </details>
 
-## Hide the horizontal tab strip and reveal it when showing the menu bar (ALT in most systems) [#15](https://github.com/eoger/tabcenter-redux/issues/15)
+### Step 2
+Navigate to [about:config](http://kb.mozillazine.org/About:config) and toggle `browser.tabs.drawInTitlebar` to `false`.
+
+### Show tab strip if menu bar is visible
 
 <details>
 <summary>Show/Hide CSS</summary>
@@ -177,17 +357,59 @@ In [about:config](http://kb.mozillazine.org/About:config), it's recommended to s
 
 ## Hide sidebar with only one tab open
 
-You must install the [Tab Count in Window Title](https://addons.mozilla.org/addon/tab-count-in-window-title/) extension for this tweak to work.
+### Step 1
 
 <details>
 <summary>Show/Hide CSS</summary>
 
 ```css
-#main-window[titlepreface="[1] "] #sidebar-box[sidebarcommand="_0ad88674-2b41-4cfb-99e3-e206c74a0076_-sidebar-action"] {
+#main-window[titlepreface^="[1] "] #sidebar-box[sidebarcommand="_0ad88674-2b41-4cfb-99e3-e206c74a0076_-sidebar-action"] {
   visibility: collapse;
 }
 ```
 
+</details>
+
+### Step 2
+Install the [Tab Count in Window Title](https://addons.mozilla.org/addon/tab-count-in-window-title/) extension.
+
+## Hide sidebar header
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+#sidebar-box #sidebar-header {
+  visibility: collapse;
+}
+```
+
+</details>
+
+### For Tab Center Redux only:
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+#sidebar-box[sidebarcommand="_0ad88674-2b41-4cfb-99e3-e206c74a0076_-sidebar-action"] #sidebar-header {
+  visibility: collapse;
+}
+```
+
+</details>
+
+## Reduce height of sidebar header
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+#sidebar-box #sidebar-header * {
+  margin-top: -3px !important;
+  margin-bottom: -3px !important;
+}
+```
 </details>
 
 ## Move sidebar header to the bottom
@@ -205,48 +427,23 @@ You must install the [Tab Count in Window Title](https://addons.mozilla.org/addo
 ```
 </details>
 
-## Hide header at top of the sidebar
+## Sidebar header improvements for dark theme [#244](https://github.com/eoger/tabcenter-redux/issues/244)
 
 <details>
 <summary>Show/Hide CSS</summary>
 
 ```css
-#sidebar-box #sidebar-header {
-  visibility: collapse;
+#sidebar-header {
+  background: #0C0C0D;
+  border-bottom: none !important;
 }
-```
-
-Or for Tab Center Redux only:
-
-```css
-#sidebar-box[sidebarcommand="_0ad88674-2b41-4cfb-99e3-e206c74a0076_-sidebar-action"] #sidebar-header {
-  visibility: collapse;
-}
-```
-</details>
-
-## Dark sidebar border for dark theme [#244](https://github.com/eoger/tabcenter-redux/issues/244)
-
-<details>
-<summary>Show/Hide CSS</summary>
-
-```css
-.sidebar-splitter {
-  border-left-color: #0C0C0D !important;
+#sidebar-splitter {
   border-right-color: #0C0C0D !important;
+  border-left-color: #0C0C0D !important;
 }
-```
-</details>
-
-## Reduce height of sidebar header
-
-<details>
-<summary>Show/Hide CSS</summary>
-
-```css
-#sidebar-box #sidebar-header * {
-  margin-top: -3px !important;
-  margin-bottom: -3px !important;
+#sidebar-switcher-target,
+#sidebar-close {
+  filter: invert(100%);
 }
 ```
 </details>
@@ -263,7 +460,7 @@ Or for Tab Center Redux only:
 ```
 </details>
 
-## Floating auto-shrinking sidebar [#103](https://github.com/eoger/tabcenter-redux/issues/103)
+## Floating auto-shrinking sidebar [#103](https://github.com/eoger/tabcenter-redux/issues/103) ([video preview](https://youtu.be/Y_rTY8tTAO8))
 
 <details>
 <summary>Show/Hide CSS</summary>
@@ -273,7 +470,7 @@ Or for Tab Center Redux only:
  * browser.tabs.drawInTitlebar to false in about:config
  */
 
-#tabbrowser-tabs {
+#TabsToolbar {
   visibility: collapse !important;
 }
 
@@ -303,17 +500,17 @@ Or for Tab Center Redux only:
  * You need to subtract the height of the panels above sidebar: nav bar,
  * bokmarks bar, sidebar header, etc. -- whichever you have enabled.
  * 
- * 42px subtracted below is the height of the nav bar with default theme.
+ * 43px subtracted below is the height of the nav bar with default theme.
  * I don't have bookmarks bar enabled, and sidebar header is hidden with
  * CSS above, so this is all I need to do.
  * 
- * Compact theme nav bar height is 29px btw, if you use that.
+ * Compact nav bar height is 37px btw, if you use that.
  */
 #sidebar {
-  height: calc(100vh - 42px); 
+  height: calc(100vh - 43px);
 }
 
-#appcontent {
+#sidebar-box:not([hidden]) ~ #appcontent {
   margin-left: 4vw;
 }
 
@@ -396,7 +593,7 @@ body.dark-theme .tab:not(.active) .tab-loading-burst.bursting::before {
 ```
 </details>
 
-### [userChrome.css](http://kb.mozillazine.org/index.php?title=UserChrome.css):
+### [userChrome.css](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin):
 
 
 <details>
@@ -509,21 +706,20 @@ body.dark-theme .tab:not(.active) .tab-loading-burst.bursting::before {
 A dark theme with azure accents with autoshrinking sidebar showing just the favicons, hidden scrollbar. 
 Mozilla Firefox 57.0b11 (Developer Edition)
 
-**Note:** _**Use [Tab Center Redux 0.6.0](https://addons.mozilla.org/en-US/firefox/addon/tab-center-redux/versions/0.6.0) ─ CSS displays improperly with later verisons.**_
+**Visit [JZersche's zTCR Wiki Page](https://github.com/JZersche/mozilla-zdark-tcr/wiki/CSS-Tweaks-%E2%94%80-TCR-v0.6.0) for more information.**
 
+**Note:** _**Use [Tab Center Redux 0.6.0](https://addons.mozilla.org/en-US/firefox/addon/tab-center-redux/versions/0.6.0) ─ CSS displays improperly with later versions.**_
 
-This theme assumes that you use Firefox 57+ with Dark theme enabled, 
+This theme assumes that you use Firefox 57+ with the Dark theme enabled, 
 In the Tab Center Redux's settings, Enable the dark theme, and set Compact to 'Always'.
 
-
-**Update 2018-5-01 | Tested and Working with Firefox Nightly 60.0b16**
-<br>**Update 2018-1-29 | Tested and Working with Firefox Nightly 60.0a1**
-<br>**Modern-B | Uses a White Background for .tab.active:hover:not(.pinned)**
+**NEW UPDATE! | <b> Use the new userChrome.css here instead: <br> [NEW userChrome.css](https://pastebin.com/raw/vfAXxjfr) </b>**<br><br>
+**Update 2019-4-26 | Tested and Working with Firefox Nightly 57.0b11 ─> 67.0b15**
+**May work with older/newer versions also.**
 
 ### [Install](https://github.com/JZersche/mozilla-zdark-tcr/tree/modern)
 [Flat](https://github.com/JZersche/mozilla-zdark-tcr/tree/flat) | 
 [Modern](https://github.com/JZersche/mozilla-zdark-tcr/tree/modern) | 
-[Modern-B](https://github.com/JZersche/mozilla-zdark-tcr/tree/modern-b) | 
 [Modern (Large Tabs)](https://github.com/JZersche/mozilla-zdark-tcr/tree/Modern-(Large))
 
 <br><a href="https://github.com/JZersche/mozilla-zdark-tcr/tree/flat" target="_blank" rel="noopener"><img src="https://i.imgur.com/ew9ZjNz.png" width="49%" /></a>
@@ -533,6 +729,8 @@ Note: Close tabs by moving the cursor to the end of the tab and clicking. The cl
 
 
 ## JZersche's Dark Context Menus
+<details>
+<summary>Show/Hide Info</summary>
 Changes the Context Menus to match the Dark Theme.<br />
 **2018-03-06 | Tested and Working with Firefox Developer Edition 60.0b1**
 
@@ -547,3 +745,128 @@ Changes the Context Menus to match the Dark Theme.<br />
 <br>Use #064e9d for Blue ─ Add 99 to the end for transparency.
 <br>Use #31363b for Dark ─ Add 99 to the end for transparency.
 <br><a href="#" target="_blank" rel="noopener"><img src="https://i.imgur.com/4qvQ8Pu.png" width="98%" /></a>
+</details>
+
+## wwalther's Minimal Light Theme
+
+An extremely minimal adaption to match the default light theme of Firefox.
+
+<a href="#" target="_blank" rel="noopener"><img src="https://i.imgur.com/zWeq2GM.png" width="49%" /></a>
+<a href="#" target="_blank" rel="noopener"><img src="https://i.imgur.com/r1359qP.png" width="49%" /></a>
+
+### Recommended Settings
+```
+Firefox (Hamburger Menu) >> Customize >> Themes >> Light
+FireFox (Hamburger Menu) >> Customize >> Density >> Compact
+Tab Center Redux >> Settings >> Compact Mode : Always
+```
+
+**Move the Tab Redux Icon to the left most position on the main toolbar.**<br>
+**Insert a flexible space to the right side of it.**
+
+### [CSS Code:](#for-tab-center-redux)
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+```css
+#tablist-wrapper.shrinked .tab:not(.pinned) 
+{
+  height: 32px !important;
+}
+.tab[notselectedsinceload="true"] 
+{
+  font-style: italic;
+}
+```
+
+</details>
+
+### [userChrome.css](https://developer.mozilla.org/en-US/docs/Mozilla/Tech/XUL/Tutorial/Modifying_the_Default_Skin):
+
+
+<details>
+
+<summary>Show/Hide CSS</summary>
+
+```css
+@-moz-document url("chrome://browser/content/browser.xul")
+{
+	#titlebar-buttonbox
+	{
+		height: 32px !important;
+	}
+	#titlebar
+	{
+		margin-bottom: -32px !important;
+	}
+	#nav-bar
+	{
+		margin-right: 138px;
+		height: 32px !important;
+		-moz-box-ordinal-group: 1 !important;
+	}
+	#TabsToolbar
+	{
+		-moz-box-ordinal-group: 4 !important;
+		visibility: collapse !important;
+	}
+	#toolbar-menubar
+	{
+		-moz-box-ordinal-group: 3 !important;
+	}
+	#PersonalToolbar
+	{
+		-moz-box-ordinal-group: 2 !important;
+	}
+	#sidebar-box[sidebarcommand="_0ad88674-2b41-4cfb-99e3-e206c74a0076_-sidebar-action"] #sidebar-header 
+	{
+		visibility: collapse;
+	}
+}
+```
+
+</details>
+
+
+## Tobia's Dark Theme Origin
+
+A simple dark theme that takes the look back to Test Pilot v1.21
+
+<img src="https://i.imgur.com/NLAECgI.png">
+
+### Recommended Extensions
+
+[**Owl**](http://owl.sidhant.io/), to apply a dark theme to the website contents.
+
+### Recommended Settings
+
+- Tab Center Redux > Settings > Dark Theme: Yes
+- Tab Center Redux > Settings > Integrate with current theme: No
+- Tab Center Redux > Settings > Compact mode: Always
+
+### Custom Stylesheet
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+    #topmenu { display: none }
+    .tab-close { width: 34px; height: 34px; right: 0; border-radius: 0 }
+    .tab-close:hover { background-color: #3ff !important; filter: invert(100%); cursor: pointer }
+    .tab-icon { filter: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><filter id="s"><feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 -0.2125 -0.7154 -0.0721 1 0" /><feComponentTransfer><feFuncA type="gamma" offset="0" amplitude="3" exponent="0.5"/></feComponentTransfer><feGaussianBlur stdDeviation="1"/><feComposite in="SourceGraphic" operator="over"/></filter></svg>#s') }
+
+    // remove the following 2 lines to get larger tabs
+    .tab { height: 29px !important }
+    .tab-close { width: 29px; height: 29px }
+
+</details>
+
+### UserChrome.css
+
+<details>
+<summary>Show/Hide CSS</summary>
+
+    #sidebar-header { display: none }
+    #tabbrowser-tabs { visibility: collapse }
+
+</details>
